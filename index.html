@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chocolatada de Navidad y Año Nuevo</title>
+<title>Chocolatada Harol: Navidad y Año Nuevo</title>
 <meta name="description" content="Martes 29 de diciembre desde las 5 p. m. en Huancavelica, cerca de Manchego Muñoz. Todos quedan cordialmente invitados.">
 <!-- No aparece en Google: solo entra quien tiene el enlace -->
 <meta name="robots" content="noindex, noimageindex">
 <meta name="theme-color" content="#b81f2d">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Chocolatada de Navidad y Año Nuevo">
+<meta property="og:title" content="Chocolatada Harol: Navidad y Año Nuevo">
 <meta property="og:description" content="Martes 29 de diciembre, desde las 5 p. m. Entra para ver cómo llegar y confirmar.">
-<meta property="og:image" content="https://pruebas12ee-hue.github.io/chocolatada/img/portada.jpg">
+<meta property="og:image" content="https://pruebas12ee-hue.github.io/chocolatada/img/portada-harol.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito:wght@500;700;800&display=swap">
@@ -48,12 +48,24 @@ header .b{min-height:44px;padding:6px 18px;font-size:16px}
 .txt{align-self:center;padding-block:52px 72px}
 h1{font-size:clamp(42px,5.7vw,76px)}
 .cuando{font:400 clamp(23px,2.5vw,32px)/1.2 var(--t);margin:22px 0 10px;color:var(--rosa)}
+.cuando span{display:block;color:#fff}
+.ojo{display:inline-block;margin-top:16px;padding:10px 18px;border-radius:14px;background:#fff;color:var(--rojo2);font-weight:800;transform:rotate(-1.2deg)}
 .txt p{max-width:32em}.txt .fila{margin-top:28px}
 .taza{overflow:visible;width:100%;margin-bottom:-2px}
 .vapor path{animation:v 5s ease-in-out infinite alternate}.vapor path:nth-child(2){animation-delay:-2s}.vapor path:nth-child(3){animation-delay:-3.5s}
 @keyframes v{from{transform:translate(-7px,8px)}to{transform:translate(8px,-8px)}}
-@media(prefers-reduced-motion:reduce){.vapor path{animation:none}html{scroll-behavior:auto}}
-@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.txt{padding-block:36px 0}.taza{max-width:480px;margin:-8px auto -2px}.cerros{height:52%}}
+#nieve{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#nieve i{position:absolute;top:0;height:100%;animation:cae linear infinite}
+#nieve i::before{content:"";display:block;width:var(--d);height:var(--d);border-radius:50%;background:#fff;animation:mece 3.5s ease-in-out infinite alternate}
+@keyframes cae{from{transform:translateY(-4%)}to{transform:translateY(102%)}}
+@keyframes mece{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.foco{animation:foco 1.8s ease-in-out infinite alternate}.foco:nth-child(even){animation-delay:-1.8s}
+@keyframes foco{from{opacity:.35}to{opacity:1}}
+.chispa{transform-box:fill-box;transform-origin:center;animation:chispa 2.6s ease-out infinite}.chispa+.chispa{animation-delay:-1.3s}
+@keyframes chispa{0%{transform:scale(.2);opacity:0}35%{opacity:1}75%{transform:scale(1.1);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.guirnalda{position:absolute;top:0;left:50%;width:1600px;max-width:none;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){.vapor path,.foco,.chispa,#nieve i,#nieve i::before{animation:none}#nieve i{transform:translateY(var(--y))}html{scroll-behavior:auto}}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.txt{padding-block:56px 0}.taza{max-width:480px;margin:-8px auto -2px}.cerros{height:52%}}
 
 .mesa{background:var(--choco);color:#fff;padding-block:34px 40px}
 .mesa .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
@@ -112,7 +124,7 @@ window.CONFIG = {
 </script>
 
 <header><div class="w">
-  <a class="m" href="#inicio">Chocolatada</a>
+  <a class="m" href="#inicio">Chocolatada Harol</a>
   <nav aria-label="Secciones"><a href="#lugar">Cómo llegar</a><a href="#fotos">Fotos</a></nav>
   <a class="b blanco" href="#voy">Confirmar</a>
 </div></header>
@@ -126,11 +138,14 @@ window.CONFIG = {
     <g fill="#ffd3cd">
     <g id="luces"></g></g>
   </svg>
+  <svg class="guirnalda" viewBox="0 0 1600 60" width="1600" height="60" aria-hidden="true"><path id="cable" fill="none" stroke="#5f0b18" stroke-width="3"/><g id="focos"></g></svg>
+  <div id="nieve" aria-hidden="true"></div>
   <div class="w">
     <div class="txt">
-      <h1>Chocolatada de Navidad y Año Nuevo</h1>
-      <p class="cuando">Martes 29 de diciembre,<br>desde las 5 p. m.</p>
-      <p>Una tarde para juntarnos, celebrar la Navidad y despedir el año entre amigos. Todos quedan cordialmente invitados.</p>
+      <h1>Chocolatada Harol</h1>
+      <p class="cuando"><span>Navidad y Año Nuevo</span>Martes 29 de diciembre,<br>desde las 5 p. m.</p>
+      <p>Como todos los años, ya es tradición, y este año no podía faltar. Todos quedan cordialmente invitados, así que no olvides llegar con toda la actitud.</p>
+      <p class="ojo">Por favor, lleguen temprano: no habrá misiones secundarias.</p>
       <div class="fila"><a class="b blanco" href="#lugar">Cómo llegar</a><a class="b linea" href="#voy">Confirmar que voy</a></div>
     </div>
     <svg class="taza" viewBox="0 0 640 640" role="img" aria-label="Taza de chocolate caliente con malvaviscos junto a un panetón">
@@ -140,8 +155,8 @@ window.CONFIG = {
         <clipPath id="c"><path d="M96 262v250q0 88 90 88h160q90 0 90-88V262z"/></clipPath>
       </defs>
       <g fill="none" stroke-width="7" stroke-linecap="round">
-        <g stroke="#ffd3cd"><path d="M540 40v34M540 126v34M480 100h34M566 100h34M498 58l22 22M560 120l22 22M582 58l-22 22M520 120l-22 22"/></g>
-        <g stroke="#fff" stroke-width="5"><path d="M66 78v20M66 126v20M32 112h20M80 112h20M42 88l13 13M77 123l13 13M90 88l-13 13M55 123l-13 13"/></g>
+        <g class="chispa" stroke="#ffd3cd"><path d="M540 40v34M540 126v34M480 100h34M566 100h34M498 58l22 22M560 120l22 22M582 58l-22 22M520 120l-22 22"/></g>
+        <g class="chispa" stroke="#fff" stroke-width="5"><path d="M66 78v20M66 126v20M32 112h20M80 112h20M42 88l13 13M77 123l13 13M90 88l-13 13M55 123l-13 13"/></g>
       </g>
       <g class="vapor" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".8"><path d="M190 196q-34-40 0-78t0-76"/><path d="M268 180q-34-42 0-84t0-80"/><path d="M346 196q-34-40 0-78t0-76"/></g>
       <path d="M-2000 590h5000v50h-5000z" fill="#3b1610"/><path d="M-2000 590h5000v9h-5000z" fill="#7a3a28"/>
@@ -220,11 +235,16 @@ window.CONFIG = {
 const C=CONFIG,$=s=>document.querySelector(s),q=encodeURIComponent;
 const maps=p=>'https://www.google.com/maps/search/?api=1&query='+q(p);
 const wa=(t,n='')=>`https://wa.me/${n}?text=${q(t)}`;
-const ubic=`Chocolatada de Navidad y Año Nuevo\nMartes 29 de diciembre, desde las 5 p. m.\n${C.lugar}\nUbicación: ${maps(C.punto)}`;
+const ubic=`Chocolatada Harol: Navidad y Año Nuevo\nMartes 29 de diciembre, desde las 5 p. m.\n${C.lugar}\nUbicación: ${maps(C.punto)}`;
 const web=location.protocol.startsWith('http')?'\nInvitación: '+location.href.split('#')[0]:'';
 
 // Luces de las casas en los cerros
 $('#luces').innerHTML=Array.from({length:46},(_,i)=>`<rect x="${690+(i*197)%750}" y="${430+(i*61)%100}" width="6" height="7" opacity="${.4+(i%3)*.25}"/>`).join('');
+
+// Guirnalda y nieve
+$('#cable').setAttribute('d','M0 2'+'q100 50 200 0'.repeat(8));
+$('#focos').innerHTML=Array.from({length:40},(_,i)=>{const t=(i%5+.5)/5,x=(Math.floor(i/5)+t)*200,y=2+100*t*(1-t);return `<ellipse class="foco" cx="${x}" cy="${y+9}" rx="6" ry="9" fill="${['#ffffff','#ffc94d','#7fd6a8','#ff9d92'][i%4]}"/>`}).join('');
+$('#nieve').innerHTML=Array.from({length:46},(_,i)=>{const d=3+i*7%8,t=9+i*5%9;return `<i style="left:${(i*61.8)%100}%;--d:${d}px;--y:${(i*37)%100}%;opacity:${.45+d/20};animation-duration:${t}s;animation-delay:-${(i*2.7)%t}s"></i>`}).join('');
 
 // Ubicación
 $('#direccion').textContent=C.lugar;
@@ -244,7 +264,7 @@ $('#perdido').onclick=()=>{
 
 // Cuenta regresiva y calendario
 const ini=new Date(C.inicio),fin=new Date(C.fin),z=d=>d.toISOString().replace(/[-:]|\.\d+/g,'');
-$('#calendario').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${q('Chocolatada de Navidad y Año Nuevo')}&dates=${z(ini)}/${z(fin)}&location=${q(C.punto)}&details=${q(ubic)}`;
+$('#calendario').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${q('Chocolatada Harol: Navidad y Año Nuevo')}&dates=${z(ini)}/${z(fin)}&location=${q(C.punto)}&details=${q(ubic)}`;
 const tic=()=>{
   const s=Math.floor((ini-Date.now())/1000);
   if(s<=0){$('#cuenta').innerHTML='';$('#estado').textContent=Date.now()<fin?'Ya empezó. ¡Vente!':'Gracias por venir. ¡Feliz 2027!';if(Date.now()>fin)$('#calendario').hidden=true,$('#calendario').style.display='none';return}
@@ -254,7 +274,7 @@ const tic=()=>{
 tic();setInterval(tic,1000);
 
 // Fotos: [archivo, ancho, alto, descripción]
-const F=[['21',1500,1125,'Todos juntos en el campo'],['22',1500,1125,'Tarde de carreras'],['23',1125,1500,'Torta de cumpleaños con gato incluido'],['24',1125,1500,'Escribiendo una carta'],['20',1500,693,'Disfrazados en la plaza de Huancavelica'],['04',1125,1500,'Lista la caja china en la azotea'],['05',1500,1125,'Todo el grupo después del partido'],['12',1500,1125,'Nieve en la puna'],['02',930,970,'Selfie de tres'],['09',1500,1127,'Noche de fiesta'],['08',1500,1125,'Los Electric Bulls después del partido'],['15',1125,1500,'Hora de comer en El Fogón'],['06',1500,1125,'Mesa llena'],['10',1500,1125,'Parrilla con vista a los cerros'],['16',1500,1125,'Noche en el parque'],['07',843,1500,'Día de sol en la cancha'],['19',1500,844,'De caminata'],['14',1500,1125,'Después de las hamburguesas'],['03',1500,1125,'Noche fría, capucha puesta'],['18',1500,1125,'Charla en el auditorio']];
+const F=[['25',1500,1125,'Paseo a la puna con toda la gente'],['21',1500,1125,'Todos juntos en el campo'],['22',1500,1125,'Tarde de carreras'],['23',1125,1500,'Torta de cumpleaños con gato incluido'],['24',1125,1500,'Escribiendo una carta'],['20',1500,693,'Disfrazados en la plaza de Huancavelica'],['04',1125,1500,'Lista la caja china en la azotea'],['05',1500,1125,'Todo el grupo después del partido'],['12',1500,1125,'Nieve en la puna'],['02',930,970,'Selfie de tres'],['09',1500,1127,'Noche de fiesta'],['08',1500,1125,'Los Electric Bulls después del partido'],['15',1125,1500,'Hora de comer en El Fogón'],['06',1500,1125,'Mesa llena'],['10',1500,1125,'Parrilla con vista a los cerros'],['16',1500,1125,'Noche en el parque'],['07',843,1500,'Día de sol en la cancha'],['19',1500,844,'De caminata'],['14',1500,1125,'Después de las hamburguesas'],['03',1500,1125,'Noche fría, capucha puesta'],['18',1500,1125,'Charla en el auditorio']];
 $('#galeria').innerHTML=F.map(([f,w,h,t],i)=>`<button type="button" data-i="${i}" aria-label="Ampliar: ${t}"><img src="img/${f}-s.webp" width="${w}" height="${h}" alt="${t}" loading="lazy"></button>`).join('');
 let n=0;const v=$('#visor');
 const ver=i=>{n=(i+F.length)%F.length;const im=v.querySelector('img');im.src=`img/${F[n][0]}.webp`;im.alt=F[n][3];v.querySelector('p').textContent=F[n][3]};
@@ -265,7 +285,7 @@ v.onkeydown=e=>{if(e.key==='ArrowLeft')ver(n-1);if(e.key==='ArrowRight')ver(n+1)
 // Confirmación
 if(C.whatsapp)$('#elige').remove();
 $('#form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),m=d.get('nota').trim();
-  window.open(wa(`¡Hola! Soy ${d.get('nombre').trim()} y confirmo para la chocolatada del martes 29. ${d.get('cuantos')}.${m?'\n'+m:''}`,C.whatsapp),'_blank','noopener')};
+  window.open(wa(`¡Hola! Soy ${d.get('nombre').trim()} y confirmo para la Chocolatada Harol del martes 29. ${d.get('cuantos')}.${m?'\n'+m:''}`,C.whatsapp),'_blank','noopener')};
 }
 </script>
 </body>
