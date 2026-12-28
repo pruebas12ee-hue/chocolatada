@@ -96,7 +96,7 @@ dialog{border:0;padding:0;background:var(--choco);color:#fff;width:100vw;height:
 dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 dialog img{width:100%;height:100%;object-fit:contain}
 dialog div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:14px}
-dialog p{flex-basis:100%;text-align:center}
+dialog p{flex-basis:100%;font-weight:700;text-wrap:balance;text-align:center}
 
 .voy{background:var(--rojo);color:#fff;padding-block:clamp(48px,7vw,92px)}
 .voy .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
@@ -273,11 +273,11 @@ const tic=()=>{
 };
 tic();setInterval(tic,1000);
 
-// Fotos: [archivo, ancho, alto, descripción]
-const F=[['25',1500,1125,'Paseo a la puna con toda la gente'],['21',1500,1125,'Todos juntos en el campo'],['22',1500,1125,'Tarde de carreras'],['23',1125,1500,'Torta de cumpleaños con gato incluido'],['24',1125,1500,'Escribiendo una carta'],['20',1500,693,'Disfrazados en la plaza de Huancavelica'],['04',1125,1500,'Lista la caja china en la azotea'],['05',1500,1125,'Todo el grupo después del partido'],['12',1500,1125,'Nieve en la puna'],['02',930,970,'Selfie de tres'],['09',1500,1127,'Noche de fiesta'],['08',1500,1125,'Los Electric Bulls después del partido'],['15',1125,1500,'Hora de comer en El Fogón'],['06',1500,1125,'Mesa llena'],['10',1500,1125,'Parrilla con vista a los cerros'],['16',1500,1125,'Noche en el parque'],['07',843,1500,'Día de sol en la cancha'],['19',1500,844,'De caminata'],['14',1500,1125,'Después de las hamburguesas'],['03',1500,1125,'Noche fría, capucha puesta'],['18',1500,1125,'Charla en el auditorio']];
+// Fotos: [archivo, ancho, alto, descripción para lectores de pantalla, nombre que se ve]
+const F=[['25',1500,1125,'Paseo a la puna con toda la gente','Paseo poscampaña'],['21',1500,1125,'Todos juntos en el campo','Campaña'],['22',1500,1125,'Tarde de carreras','Previas Caminos del Inca'],['23',1125,1500,'Torta de cumpleaños con gato incluido','Cumple de Misho'],['24',1125,1500,'Escribiendo una carta','Miss escribiendo su carta para el pozo de los deseos'],['20',1500,693,'Disfrazados en la plaza de Huancavelica','Previas Halloween'],['04',1125,1500,'Lista la caja china en la azotea','Previas final del Mundial'],['05',1500,1125,'Todo el grupo después del partido','Foto después de que Vane nos spoileó todo el partido 😡 xd'],['12',1500,1125,'Nieve en la puna','Con Fernando y Ríos, dejamos bien'],['02',930,970,'Selfie de tres','Sin comentarios'],['09',1500,1127,'Noche de fiesta','Carnaval Ayacucho'],['08',1500,1125,'Los Electric Bulls después del partido'],['15',1125,1500,'Hora de comer en El Fogón','Kevin carreando la cena'],['06',1500,1125,'Mesa llena','Dejamos mal, la verdad... sin comentarios'],['10',1500,1125,'Parrilla con vista a los cerros','El anfitrión con la gente'],['16',1500,1125,'Noche en el parque','No era...'],['07',843,1500,'Día de sol en la cancha','Jajajaja'],['19',1500,844,'De caminata','Uno brilló en la cancha, uno fue de jale y dejó mal, uno fue solo por la comida, uno es un crack :V'],['14',1500,1125,'Después de las hamburguesas','Fin de ciclo'],['03',1500,1125,'Noche fría, capucha puesta','Cola para almuerzo patriótico'],['18',1500,1125,'Charla en el auditorio','No tenía otra foto de Andy donde no estemos ebrios']];
 $('#galeria').innerHTML=F.map(([f,w,h,t],i)=>`<button type="button" data-i="${i}" aria-label="Ampliar: ${t}"><img src="img/${f}-s.webp" width="${w}" height="${h}" alt="${t}" loading="lazy"></button>`).join('');
 let n=0;const v=$('#visor');
-const ver=i=>{n=(i+F.length)%F.length;const im=v.querySelector('img');im.src=`img/${F[n][0]}.webp`;im.alt=F[n][3];v.querySelector('p').textContent=F[n][3]};
+const ver=i=>{n=(i+F.length)%F.length;const im=v.querySelector('img');im.src=`img/${F[n][0]}.webp`;im.alt=F[n][3];v.querySelector('p').textContent=F[n][4]||F[n][3]};
 $('#galeria').onclick=e=>{const b=e.target.closest('button');if(b){ver(+b.dataset.i);v.showModal()}};
 $('#ant').onclick=()=>ver(n-1);$('#sig').onclick=()=>ver(n+1);$('#cerrar').onclick=()=>v.close();
 v.onkeydown=e=>{if(e.key==='ArrowLeft')ver(n-1);if(e.key==='ArrowRight')ver(n+1)};
